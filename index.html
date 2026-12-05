@@ -95,7 +95,7 @@
         <div class="glass-card rounded-2xl p-4 text-left">
           <div class="text-xs uppercase tracking-wider text-slate-400 mb-1" data-i18n="status_pool_label">Hồ sơ đã tiếp nhận</div>
           <div id="totalAppsDisplay" class="text-2xl font-extrabold text-sky-400">0</div>
-          <div class="text-xs text-slate-400 mt-1" data-i18n="status_pool_note">Cập nhật theo thời gian thực</div>
+          <div id="syncIndicator" class="text-xs text-slate-400 mt-1" data-i18n="status_pool_note">Đang đồng bộ dữ liệu</div>
         </div>
       </div>
 
@@ -209,7 +209,7 @@
           <textarea id="note" rows="3" placeholder="VD: Đang có sẵn 15 vé di cư, online đều tối và cuối tuần..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-amber-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer" data-i18n="btn_submit">
+        <button type="submit" id="submitBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer" data-i18n="btn_submit">
           Gửi hồ sơ ứng tuyển
         </button>
 
@@ -265,6 +265,9 @@
           <p class="text-xs text-slate-400">Quản lý danh sách ứng viên, chỉ tiêu vé di cư và xuất dữ liệu</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="syncFromCloud(true)" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+            🔄 Làm mới từ Sheets
+          </button>
           <button onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition cursor-pointer">
             ⬇️ Xuất Excel (CSV)
           </button>
@@ -322,8 +325,11 @@
   </div>
 
   <script>
-    // ĐỔI MẬT KHẨU QUẢN TRỊ TẠI DÒNG DƯỚI ĐÂY TRƯỚC KHI ĐĂNG WEB
-    const ADMIN_PASSWORD = "myquynhcute";
+    // 1. ĐỔI MẬT KHẨU QUẢN TRỊ TẠI DÒNG DƯỚI ĐÂY
+    const ADMIN_PASSWORD = "939admin";
+
+    // 2. DÁN URL ỨNG DỤNG WEB GOOGLE APPS SCRIPT VÀO DÒNG DƯỚI ĐÂY
+    const SHEET_WEBAPP_URL = "";
 
     const STORAGE_KEYS = {
       APPS: "cod_939_applications_v1",
@@ -345,7 +351,7 @@
         req_power_val: "T5 / Lực chiến & Công trạng",
         req_power_note: "Ưu tiên người chơi hoạt động đều",
         status_pool_label: "Hồ sơ đã tiếp nhận",
-        status_pool_note: "Cập nhật theo thời gian thực",
+        status_pool_note: "Đồng bộ Google Sheets",
         cta_apply: "Nộp hồ sơ chuyển server ngay",
         cta_status: "Kiểm tra trạng thái đơn",
         benefits_title: "Quyền lợi & Cam kết tại 939",
@@ -388,7 +394,7 @@
         req_power_val: "T5 / Power & Merits",
         req_power_note: "Active war participants prioritized",
         status_pool_label: "Applications Received",
-        status_pool_note: "Updated live",
+        status_pool_note: "Google Sheets synced",
         cta_apply: "Submit Migration Application",
         cta_status: "Check Application Status",
         benefits_title: "Kingdom 939 Benefits & Commitment",
@@ -422,6 +428,46 @@
 
     let currentLang = localStorage.getItem(STORAGE_KEYS.LANG) || "vi";
     let currentFilter = "ALL";
+
+    function hasCloudUrl() {
+      return typeof SHEET_WEBAPP_URL === "string" && SHEET_WEBAPP_URL.trim().startsWith("https://script.google.com/macros/s/");
+    }
+
+    async function postToCloud(payload) {
+      if (!hasCloudUrl()) return null;
+      const res = await fetch(SHEET_WEBAPP_URL.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function syncFromCloud(refreshTable = false) {
+      const ind = document.getElementById("syncIndicator");
+      if (!hasCloudUrl()) {
+        if (ind) ind.textContent = "Chế độ lưu trình duyệt (chưa gắn URL Sheets)";
+        return;
+      }
+      try {
+        if (ind) ind.textContent = "Đang đồng bộ Google Sheets...";
+        const res = await fetch(`${SHEET_WEBAPP_URL.trim()}?action=list`);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.applications)) {
+            localStorage.setItem(STORAGE_KEYS.APPS, JSON.stringify(data.applications));
+          }
+          if (data.slots) {
+            localStorage.setItem(STORAGE_KEYS.SLOTS, JSON.stringify(data.slots));
+          }
+          updateStats();
+          if (refreshTable) renderAdminTable();
+          if (ind) ind.textContent = "Đã đồng bộ Google Sheets";
+        }
+      } catch (err) {
+        if (ind) ind.textContent = "Không thể kết nối Sheets (dùng dữ liệu tạm)";
+      }
+    }
 
     function getApps() {
       try {
@@ -477,8 +523,12 @@
       document.getElementById("totalAppsDisplay").textContent = apps.length;
     }
 
-    function handleFormSubmit(e) {
+    async function handleFormSubmit(e) {
       e.preventDefault();
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentLang === "vi" ? "Đang gửi hồ sơ..." : "Submitting...";
+
       const newApp = {
         id: "APP-" + Date.now().toString().slice(-6),
         ign: document.getElementById("ign").value.trim(),
@@ -501,28 +551,58 @@
       apps.unshift(newApp);
       saveApps(apps);
 
+      let cloudSaved = false;
+      if (hasCloudUrl()) {
+        try {
+          const resp = await postToCloud({ action: "submit", application: newApp });
+          cloudSaved = !!(resp && resp.ok);
+        } catch {
+          cloudSaved = false;
+        }
+      }
+
       const box = document.getElementById("submitSuccessBox");
       box.classList.remove("hidden");
-      box.innerHTML = currentLang === "vi"
-        ? `✅ Đã gửi hồ sơ thành công cho <strong>${escapeHtml(newApp.ign)}</strong> (Lord ID: <strong>${escapeHtml(newApp.lordId)}</strong>). Bạn có thể dùng Lord ID này ở khung bên cạnh để tra cứu trạng thái.`
-        : `✅ Application submitted for <strong>${escapeHtml(newApp.ign)}</strong> (Lord ID: <strong>${escapeHtml(newApp.lordId)}</strong>). Use your Lord ID in the status lookup box to track progress.`;
+      if (currentLang === "vi") {
+        const cloudMsg = hasCloudUrl()
+          ? (cloudSaved ? " Hồ sơ đã được lưu tập trung vào Google Sheets." : " Đã lưu tạm trên máy; vui lòng thử lại nếu chưa thấy trên Sheets.")
+          : " (Chưa cấu hình URL Google Sheets nên mới lưu trên thiết bị này).";
+        box.innerHTML = `✅ Đã gửi hồ sơ thành công cho <strong>${escapeHtml(newApp.ign)}</strong> (Lord ID: <strong>${escapeHtml(newApp.lordId)}</strong>).${cloudMsg}`;
+      } else {
+        box.innerHTML = `✅ Application submitted for <strong>${escapeHtml(newApp.ign)}</strong> (Lord ID: <strong>${escapeHtml(newApp.lordId)}</strong>).`;
+      }
 
       e.target.reset();
+      submitBtn.disabled = false;
+      applyLanguage();
     }
 
-    function lookupApplication() {
-      const idQuery = document.getElementById("lookupInput").value.trim().toLowerCase();
+    async function lookupApplication() {
+      const rawId = document.getElementById("lookupInput").value.trim();
+      const idQuery = rawId.toLowerCase();
       const resultEl = document.getElementById("lookupResult");
       if (!idQuery) {
         resultEl.innerHTML = currentLang === "vi" ? "Vui lòng nhập Lord ID." : "Please enter a Lord ID.";
         return;
       }
 
-      const found = getApps().find(a => a.lordId.toLowerCase() === idQuery);
+      let found = getApps().find(a => a.lordId.toLowerCase() === idQuery);
+      if (hasCloudUrl()) {
+        try {
+          const res = await fetch(`${SHEET_WEBAPP_URL.trim()}?action=lookup&lordId=${encodeURIComponent(rawId)}`);
+          const data = await res.json();
+          if (data && data.ok && data.application) {
+            found = data.application;
+          }
+        } catch {
+          // Fallback to local cache
+        }
+      }
+
       if (!found) {
         resultEl.innerHTML = currentLang === "vi"
-          ? `Không tìm thấy hồ sơ nào với Lord ID <strong>${escapeHtml(idQuery)}</strong>.`
-          : `No application found for Lord ID <strong>${escapeHtml(idQuery)}</strong>.`;
+          ? `Không tìm thấy hồ sơ nào với Lord ID <strong>${escapeHtml(rawId)}</strong>.`
+          : `No application found for Lord ID <strong>${escapeHtml(rawId)}</strong>.`;
         return;
       }
 
@@ -557,7 +637,7 @@
       document.getElementById("adminLoginModal").classList.add("hidden");
     }
 
-    function verifyAdminPassword() {
+    async function verifyAdminPassword() {
       const val = document.getElementById("adminPassInput").value;
       if (val === ADMIN_PASSWORD) {
         closeAdminModal();
@@ -566,6 +646,7 @@
         document.getElementById("editSlotsTotal").value = slots.total;
         renderAdminTable();
         document.getElementById("adminDashboardModal").classList.remove("hidden");
+        await syncFromCloud(true);
       } else {
         document.getElementById("adminLoginError").classList.remove("hidden");
       }
@@ -575,10 +656,13 @@
       document.getElementById("adminDashboardModal").classList.add("hidden");
     }
 
-    function saveSlotSettings() {
+    async function saveSlotSettings() {
       const available = Math.max(0, parseInt(document.getElementById("editSlotsAvailable").value, 10) || 0);
       const total = Math.max(1, parseInt(document.getElementById("editSlotsTotal").value, 10) || 30);
       saveSlots({ available, total });
+      if (hasCloudUrl()) {
+        await postToCloud({ action: "slots", available, total });
+      }
       alert("Đã cập nhật số lượng vé di cư!");
     }
 
@@ -593,22 +677,33 @@
       renderAdminTable();
     }
 
-    function updateAppStatus(appId, status) {
+    async function updateAppStatus(appId, status) {
+      const current = getApps().find(a => a.id === appId);
       const apps = getApps().map(a => a.id === appId ? { ...a, status } : a);
       saveApps(apps);
       renderAdminTable();
+      if (hasCloudUrl()) {
+        await postToCloud({ action: "update", id: appId, status, adminNote: current ? (current.adminNote || "") : "" });
+      }
     }
 
-    function updateAppNote(appId, note) {
-      const apps = getApps().map(a => a.id === appId ? { ...a, adminNote: note } : a);
+    async function updateAppNote(appId, adminNote) {
+      const current = getApps().find(a => a.id === appId);
+      const apps = getApps().map(a => a.id === appId ? { ...a, adminNote } : a);
       saveApps(apps);
+      if (hasCloudUrl()) {
+        await postToCloud({ action: "update", id: appId, status: current ? current.status : "Pending", adminNote });
+      }
     }
 
-    function deleteApp(appId) {
+    async function deleteApp(appId) {
       if (!confirm("Xóa hồ sơ này khỏi danh sách?")) return;
       const apps = getApps().filter(a => a.id !== appId);
       saveApps(apps);
       renderAdminTable();
+      if (hasCloudUrl()) {
+        await postToCloud({ action: "delete", id: appId });
+      }
     }
 
     function renderAdminTable() {
@@ -702,6 +797,7 @@
 
     applyLanguage();
     updateStats();
+    syncFromCloud(false);
   </script>
 </body>
 </html>
