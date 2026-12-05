@@ -338,10 +338,10 @@
 
   <script>
     // 1. ĐỔI MẬT KHẨU QUẢN TRỊ TẠI DÒNG DƯỚI ĐÂY
-    const ADMIN_PASSWORD = "myquynhcute";
+    const ADMIN_PASSWORD = "939admin";
 
     // 2. DÁN URL ỨNG DỤNG WEB GOOGLE APPS SCRIPT VÀO DÒNG DƯỚI ĐÂY
-    const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz1QwbzK6ITkp_0K7lE6pctjtrWCP_NYTgddlzhqOGL5kueaWeZ-P8FTM26F1ZDgbmp/exec";
+    const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz-WpoAto-G7PZIO4U5pTAx6TYYRkrDrPdkivJ0nnFST9lOoWMEfN8Lxw_6DihRwtlf/exec";
 
     const STORAGE_KEYS = {
       APPS: "cod_939_applications_v1",
@@ -356,4 +356,537 @@
         nav_status: "Tra cứu hồ sơ",
         nav_admin: "Quản trị (R4/R5)",
         hero_badge: "TUYỂN QUÂN LIÊN SERVER • CALL OF DRAGONS",
-        hero_desc: "Chào mừng các Lãnh chúa từ các server khác gia nhập đại gia đình Kingdom 939. Nơi hội tụ đội ngũ
+        hero_desc: "Chào mừng các Lãnh chúa từ các server khác gia nhập đại gia đình Kingdom 939. Nơi hội tụ đội ngũ R4/R5 giàu kinh nghiệm, chiến thuật rõ ràng, minh bạch quyền lợi và sát cánh hết mình trong mọi mùa chiến.",
+        slot_vip_label: "Vé di cư còn trống",
+        slot_unit: "suất",
+        req_power_label: "Mục tiêu tuyển chọn",
+        req_power_val: "T5 / Lực chiến & Công trạng",
+        req_power_note: "Ưu tiên người chơi hoạt động đều",
+        status_pool_label: "Hồ sơ đã tiếp nhận",
+        status_pool_note: "Đồng bộ Google Sheets",
+        cta_apply: "Nộp hồ sơ chuyển server ngay",
+        cta_status: "Kiểm tra trạng thái đơn",
+        benefits_title: "Quyền lợi & Cam kết tại 939",
+        benefits_sub: "Minh bạch, công bằng và hỗ trợ tối đa cho người chơi chuyển sang.",
+        b1_title: "Hỗ trợ chuyển server & Vị trí",
+        b1_desc: "Tư vấn lộ trình di cư rõ ràng, giữ suất liên minh top và sắp xếp vai trò phù hợp với đội hình chủ lực của bạn.",
+        b2_title: "Chiến thuật mùa giải & Behemoth",
+        b2_desc: "Điều phối đánh Behemoth, giữ đèo, công thành bài bản; khen thưởng công bằng dựa trên đóng góp thực tế.",
+        b3_title: "Cộng đồng gắn kết & Hỗ trợ nhanh",
+        b3_desc: "Kênh trao đổi tiếng Việt và tiếng Anh hoạt động liên tục, hỗ trợ build tướng, trang bị và lịch sự kiện.",
+        form_title: "Đơn đăng ký chuyển sang 939",
+        form_sub: "Điền chính xác thông tin nhân vật Call of Dragons để R4/R5 xét duyệt nhanh nhất.",
+        lbl_ign: "Tên nhân vật (In-Game Name) *",
+        lbl_lord_id: "Lord ID (Mã số tài khoản) *",
+        lbl_server: "Server hiện tại (KD) *",
+        lbl_power: "Lực chiến (Power) *",
+        lbl_vip: "Cấp VIP *",
+        lbl_merits: "Công trạng / Điểm hạ gục (Merits / KP) *",
+        lbl_troop_type: "Binh chủng chủ lực *",
+        lbl_heroes: "Cặp tướng / Đội hình mạnh nhất *",
+        lbl_contact: "Discord / Zalo / Line *",
+        lbl_screenshot: "Tải ảnh hồ sơ / Lực chiến lên (tùy chọn)",
+        lbl_note: "Ghi chú thêm (số vé có sẵn, khung giờ online...)",
+        btn_submit: "Gửi hồ sơ ứng tuyển",
+        lookup_title: "Tra cứu trạng thái hồ sơ",
+        lookup_sub: "Nhập Lord ID của bạn để xem tiến độ xét duyệt và phản hồi từ ban lãnh đạo 939.",
+        btn_lookup: "Tra cứu",
+        lookup_empty: "Chưa có kết quả tra cứu. Hãy nhập Lord ID để kiểm tra."
+      },
+      en: {
+        nav_benefits: "Benefits",
+        nav_apply: "Apply",
+        nav_status: "Check Status",
+        nav_admin: "Admin (R4/R5)",
+        hero_badge: "CROSS-KINGDOM RECRUITMENT • CALL OF DRAGONS",
+        hero_desc: "Welcome Lords from other kingdoms to join Kingdom 939. Experienced R4/R5 leadership, clear season strategy, transparent perks, and active teamwork every war.",
+        slot_vip_label: "Migration Slots Left",
+        slot_unit: "spots",
+        req_power_label: "Recruitment Focus",
+        req_power_val: "T5 / Power & Merits",
+        req_power_note: "Active war participants prioritized",
+        status_pool_label: "Applications Received",
+        status_pool_note: "Google Sheets synced",
+        cta_apply: "Submit Migration Application",
+        cta_status: "Check Application Status",
+        benefits_title: "Kingdom 939 Benefits & Commitment",
+        benefits_sub: "Transparent, fair, and supportive environment for incoming migrants.",
+        b1_title: "Migration Guidance & Alliance Spots",
+        b1_desc: "Clear migration guidance, top alliance placement, and roles tailored to your main march setup.",
+        b2_title: "Season Strategy & Behemoths",
+        b2_desc: "Organized Behemoth raids, pass control, and territory pushes with merit-based rewards.",
+        b3_title: "Active Community & Support",
+        b3_desc: "Active Vietnamese & English channels with hero pairing advice, gear tips, and event schedules.",
+        form_title: "939 Migration Application Form",
+        form_sub: "Enter accurate Call of Dragons details so R4/R5 can review your profile faster.",
+        lbl_ign: "In-Game Name (IGN) *",
+        lbl_lord_id: "Lord ID *",
+        lbl_server: "Current Kingdom (KD) *",
+        lbl_power: "Total Power *",
+        lbl_vip: "VIP Level *",
+        lbl_merits: "Merits / Kill Points *",
+        lbl_troop_type: "Main Troop Type *",
+        lbl_heroes: "Top Hero Pairings / Marches *",
+        lbl_contact: "Discord / Line / Contact *",
+        lbl_screenshot: "Upload Profile / Power Screenshot (optional)",
+        lbl_note: "Additional Notes (available passports, active hours...)",
+        btn_submit: "Submit Application",
+        lookup_title: "Application Status Lookup",
+        lookup_sub: "Enter your Lord ID to check review status and notes from 939 leadership.",
+        btn_lookup: "Lookup",
+        lookup_empty: "No lookup result yet. Enter a Lord ID to check status."
+      }
+    };
+
+    let currentLang = localStorage.getItem(STORAGE_KEYS.LANG) || "vi";
+    let currentFilter = "ALL";
+    let selectedImageData = null;
+
+    function clearSelectedImage() {
+      selectedImageData = null;
+      const input = document.getElementById("screenshotFile");
+      if (input) input.value = "";
+      document.getElementById("imagePreviewBox").classList.add("hidden");
+      document.getElementById("imagePreviewThumb").src = "";
+      document.getElementById("imageFileInfo").textContent = "";
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({ dataUrl, mime: "image/jpeg", name: file.name.replace(/\.[^.]+$/, "") + ".jpg" });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageSelection(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        clearSelectedImage();
+        return;
+      }
+      if (!file.type.startsWith("image/")) {
+        alert("Vui lòng chọn file ảnh (JPG, PNG, WEBP...).");
+        clearSelectedImage();
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        alert("Ảnh tối đa 10MB.");
+        clearSelectedImage();
+        return;
+      }
+
+      try {
+        const compressed = await compressImageToDataUrl(file);
+        selectedImageData = compressed;
+        document.getElementById("imagePreviewThumb").src = compressed.dataUrl;
+        document.getElementById("imageFileInfo").textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+        document.getElementById("imagePreviewBox").classList.remove("hidden");
+      } catch {
+        alert("Không đọc được ảnh này, hãy thử ảnh khác.");
+        clearSelectedImage();
+      }
+    }
+
+    function hasCloudUrl() {
+      return typeof SHEET_WEBAPP_URL === "string" && SHEET_WEBAPP_URL.trim().startsWith("https://script.google.com/macros/s/");
+    }
+
+    async function postToCloud(payload) {
+      if (!hasCloudUrl()) return null;
+      const res = await fetch(SHEET_WEBAPP_URL.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function syncFromCloud(refreshTable = false) {
+      const ind = document.getElementById("syncIndicator");
+      if (!hasCloudUrl()) {
+        if (ind) ind.textContent = "Chế độ lưu trình duyệt (chưa gắn URL Sheets)";
+        return;
+      }
+      try {
+        if (ind) ind.textContent = "Đang đồng bộ Google Sheets...";
+        const res = await fetch(`${SHEET_WEBAPP_URL.trim()}?action=list`);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.applications)) {
+            localStorage.setItem(STORAGE_KEYS.APPS, JSON.stringify(data.applications));
+          }
+          if (data.slots) {
+            localStorage.setItem(STORAGE_KEYS.SLOTS, JSON.stringify(data.slots));
+          }
+          updateStats();
+          if (refreshTable) renderAdminTable();
+          if (ind) ind.textContent = "Đã đồng bộ Google Sheets";
+        }
+      } catch {
+        if (ind) ind.textContent = "Không thể kết nối Sheets (dùng dữ liệu tạm)";
+      }
+    }
+
+    function getApps() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.APPS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveApps(apps) {
+      localStorage.setItem(STORAGE_KEYS.APPS, JSON.stringify(apps));
+      updateStats();
+    }
+
+    function getSlots() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.SLOTS)) || { available: 18, total: 30 };
+      } catch {
+        return { available: 18, total: 30 };
+      }
+    }
+
+    function saveSlots(slots) {
+      localStorage.setItem(STORAGE_KEYS.SLOTS, JSON.stringify(slots));
+      updateStats();
+    }
+
+    function applyLanguage() {
+      const dict = I18N[currentLang] || I18N.vi;
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "vi" ? "en" : "vi";
+      localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
+      applyLanguage();
+    }
+
+    function updateStats() {
+      const apps = getApps();
+      const slots = getSlots();
+      const avail = Math.max(0, Number(slots.available) || 0);
+      const total = Math.max(1, Number(slots.total) || 30);
+      const pct = Math.min(100, Math.round((avail / total) * 100));
+
+      document.getElementById("slotsAvailableDisplay").textContent = avail;
+      document.getElementById("slotsTotalDisplay").textContent = total;
+      document.getElementById("slotsProgressBar").style.width = pct + "%";
+      document.getElementById("totalAppsDisplay").textContent = apps.length;
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentLang === "vi" ? "Đang gửi hồ sơ & ảnh..." : "Submitting...";
+
+      const newApp = {
+        id: "APP-" + Date.now().toString().slice(-6),
+        ign: document.getElementById("ign").value.trim(),
+        lordId: document.getElementById("lordId").value.trim(),
+        currentServer: document.getElementById("currentServer").value.trim(),
+        power: document.getElementById("power").value.trim(),
+        vip: document.getElementById("vip").value.trim(),
+        merits: document.getElementById("merits").value.trim(),
+        troopType: document.getElementById("troopType").value,
+        heroes: document.getElementById("heroes").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        screenshotUrl: (!hasCloudUrl() && selectedImageData) ? selectedImageData.dataUrl : "",
+        screenshotBase64: (hasCloudUrl() && selectedImageData) ? selectedImageData.dataUrl : "",
+        screenshotName: selectedImageData ? selectedImageData.name : "",
+        screenshotMime: selectedImageData ? selectedImageData.mime : "",
+        note: document.getElementById("note").value.trim(),
+        status: "Pending",
+        adminNote: "",
+        createdAt: new Date().toLocaleString("vi-VN")
+      };
+
+      let cloudSaved = false;
+      if (hasCloudUrl()) {
+        try {
+          const resp = await postToCloud({ action: "submit", application: newApp });
+          if (resp && resp.ok) {
+            cloudSaved = true;
+            if (resp.screenshotUrl) {
+              newApp.screenshotUrl = resp.screenshotUrl;
+            }
+          }
+        } catch {
+          cloudSaved = false;
+        }
+      }
+
+      delete newApp.screenshotBase64;
+      const apps = getApps();
+      apps.unshift(newApp);
+      saveApps(apps);
+
+      const box = document.getElementById("submitSuccessBox");
+      box.classList.remove("hidden");
+      if (currentLang === "vi") {
+        const cloudMsg = hasCloudUrl()
+          ? (cloudSaved ? " Hồ sơ và ảnh đã lưu tập trung vào Google Sheets & Drive." : " Đã lưu tạm trên máy; hãy kiểm tra lại kết nối Sheets.")
+          : " (Chưa cấu hình URL Google Sheets nên mới lưu trên thiết bị này).";
+        box.innerHTML = `✅ Đã gửi hồ sơ thành công cho <strong>${escapeHtml(newApp.ign)}</strong> (Lord ID: <strong>${escapeHtml(newApp.lordId)}</strong>).${cloudMsg}`;
+      } else {
+        box.innerHTML = `✅ Application submitted for <strong>${escapeHtml(newApp.ign)}</strong> (Lord ID: <strong>${escapeHtml(newApp.lordId)}</strong>).`;
+      }
+
+      e.target.reset();
+      clearSelectedImage();
+      submitBtn.disabled = false;
+      applyLanguage();
+    }
+
+    async function lookupApplication() {
+      const rawId = document.getElementById("lookupInput").value.trim();
+      const idQuery = rawId.toLowerCase();
+      const resultEl = document.getElementById("lookupResult");
+      if (!idQuery) {
+        resultEl.innerHTML = currentLang === "vi" ? "Vui lòng nhập Lord ID." : "Please enter a Lord ID.";
+        return;
+      }
+
+      let found = getApps().find(a => a.lordId.toLowerCase() === idQuery);
+      if (hasCloudUrl()) {
+        try {
+          const res = await fetch(`${SHEET_WEBAPP_URL.trim()}?action=lookup&lordId=${encodeURIComponent(rawId)}`);
+          const data = await res.json();
+          if (data && data.ok && data.application) {
+            found = data.application;
+          }
+        } catch {
+          // Fallback to local cache
+        }
+      }
+
+      if (!found) {
+        resultEl.innerHTML = currentLang === "vi"
+          ? `Không tìm thấy hồ sơ nào với Lord ID <strong>${escapeHtml(rawId)}</strong>.`
+          : `No application found for Lord ID <strong>${escapeHtml(rawId)}</strong>.`;
+        return;
+      }
+
+      const badgeMap = {
+        Pending: ["bg-amber-500/20 text-amber-300 border-amber-500/40", "Chờ duyệt / Pending"],
+        Interview: ["bg-sky-500/20 text-sky-300 border-sky-500/40", "Cần trao đổi / Interview"],
+        Approved: ["bg-emerald-500/20 text-emerald-300 border-emerald-500/40", "Đã duyệt / Approved"],
+        Rejected: ["bg-rose-500/20 text-rose-300 border-rose-500/40", "Từ chối / Rejected"]
+      };
+      const [cls, label] = badgeMap[found.status] || badgeMap.Pending;
+
+      resultEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="font-bold text-white">${escapeHtml(found.ign)} <span class="text-slate-400 font-normal">(${escapeHtml(found.lordId)})</span></div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${cls}">${label}</span>
+        </div>
+        <div class="text-xs text-slate-300 space-y-1">
+          <div>Server: <strong>${escapeHtml(found.currentServer)}</strong> • Power: <strong>${escapeHtml(found.power)}</strong> • VIP <strong>${escapeHtml(found.vip)}</strong></div>
+          <div>Merits: <strong>${escapeHtml(found.merits)}</strong></div>
+          ${found.adminNote ? `<div class="mt-2 p-2.5 rounded-lg bg-slate-950/80 border border-slate-700 text-amber-200">R4/R5 Note: ${escapeHtml(found.adminNote)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminLoginError").classList.add("hidden");
+      document.getElementById("adminLoginModal").classList.remove("hidden");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminLoginModal").classList.add("hidden");
+    }
+
+    async function verifyAdminPassword() {
+      const val = document.getElementById("adminPassInput").value;
+      if (val === ADMIN_PASSWORD) {
+        closeAdminModal();
+        const slots = getSlots();
+        document.getElementById("editSlotsAvailable").value = slots.available;
+        document.getElementById("editSlotsTotal").value = slots.total;
+        renderAdminTable();
+        document.getElementById("adminDashboardModal").classList.remove("hidden");
+        await syncFromCloud(true);
+      } else {
+        document.getElementById("adminLoginError").classList.remove("hidden");
+      }
+    }
+
+    function closeDashboard() {
+      document.getElementById("adminDashboardModal").classList.add("hidden");
+    }
+
+    async function saveSlotSettings() {
+      const available = Math.max(0, parseInt(document.getElementById("editSlotsAvailable").value, 10) || 0);
+      const total = Math.max(1, parseInt(document.getElementById("editSlotsTotal").value, 10) || 30);
+      saveSlots({ available, total });
+      if (hasCloudUrl()) {
+        await postToCloud({ action: "slots", available, total });
+      }
+      alert("Đã cập nhật số lượng vé di cư!");
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-filter") === filter;
+        btn.className = active
+          ? "filter-btn px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer"
+          : "filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer";
+      });
+      renderAdminTable();
+    }
+
+    async function updateAppStatus(appId, status) {
+      const current = getApps().find(a => a.id === appId);
+      const apps = getApps().map(a => a.id === appId ? { ...a, status } : a);
+      saveApps(apps);
+      renderAdminTable();
+      if (hasCloudUrl()) {
+        await postToCloud({ action: "update", id: appId, status, adminNote: current ? (current.adminNote || "") : "" });
+      }
+    }
+
+    async function updateAppNote(appId, adminNote) {
+      const current = getApps().find(a => a.id === appId);
+      const apps = getApps().map(a => a.id === appId ? { ...a, adminNote } : a);
+      saveApps(apps);
+      if (hasCloudUrl()) {
+        await postToCloud({ action: "update", id: appId, status: current ? current.status : "Pending", adminNote });
+      }
+    }
+
+    async function deleteApp(appId) {
+      if (!confirm("Xóa hồ sơ này khỏi danh sách?")) return;
+      const apps = getApps().filter(a => a.id !== appId);
+      saveApps(apps);
+      renderAdminTable();
+      if (hasCloudUrl()) {
+        await postToCloud({ action: "delete", id: appId });
+      }
+    }
+
+    function renderAdminTable() {
+      const q = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("adminTableBody");
+      const list = getApps().filter(a => {
+        const matchStatus = currentFilter === "ALL" || a.status === currentFilter;
+        const matchQuery = !q || [a.ign, a.lordId, a.currentServer, a.contact].some(v => (v || "").toLowerCase().includes(q));
+        return matchStatus && matchQuery;
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">Chưa có hồ sơ phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(a => `
+        <tr class="align-top hover:bg-slate-900/40">
+          <td class="p-3.5">
+            <div class="font-bold text-white">${escapeHtml(a.ign)}</div>
+            <div class="text-xs text-amber-300">ID: ${escapeHtml(a.lordId)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(a.createdAt)}</div>
+          </td>
+          <td class="p-3.5 text-slate-200">
+            <div>${escapeHtml(a.currentServer)}</div>
+            <div class="text-xs text-slate-400">VIP ${escapeHtml(a.vip)}</div>
+          </td>
+          <td class="p-3.5 text-slate-200">
+            <div>Power: <strong>${escapeHtml(a.power)}</strong></div>
+            <div class="text-xs text-sky-300">Merits: ${escapeHtml(a.merits)}</div>
+          </td>
+          <td class="p-3.5 text-slate-200">
+            <div class="font-medium">${escapeHtml(a.troopType)}</div>
+            <div class="text-xs text-slate-400">${escapeHtml(a.heroes)}</div>
+            ${a.screenshotUrl ? `<a href="${escapeHtml(a.screenshotUrl)}" target="_blank" class="inline-block mt-1 text-xs text-amber-400 underline">Xem ảnh hồ sơ</a>` : ""}
+          </td>
+          <td class="p-3.5 text-xs text-slate-300">
+            <div>${escapeHtml(a.contact)}</div>
+            ${a.note ? `<div class="text-slate-400 mt-1 italic">"${escapeHtml(a.note)}"</div>` : ""}
+          </td>
+          <td class="p-3.5 space-y-2">
+            <select onchange="updateAppStatus('${a.id}', this.value)" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white">
+              <option value="Pending" ${a.status === "Pending" ? "selected" : ""}>Chờ duyệt (Pending)</option>
+              <option value="Interview" ${a.status === "Interview" ? "selected" : ""}>Phỏng vấn (Interview)</option>
+              <option value="Approved" ${a.status === "Approved" ? "selected" : ""}>Đã duyệt (Approved)</option>
+              <option value="Rejected" ${a.status === "Rejected" ? "selected" : ""}>Từ chối (Rejected)</option>
+            </select>
+            <input type="text" value="${escapeAttr(a.adminNote || "")}" onchange="updateAppNote('${a.id}', this.value)" placeholder="Ghi chú cho ứng viên..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </td>
+          <td class="p-3.5">
+            <button onclick="deleteApp('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-semibold cursor-pointer">
+              Xóa
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const apps = getApps();
+      if (!apps.length) {
+        alert("Chưa có hồ sơ nào để xuất.");
+        return;
+      }
+      const headers = ["ID", "IGN", "Lord ID", "Server", "Power", "VIP", "Merits", "Troop Type", "Heroes", "Contact", "Screenshot", "Status", "Admin Note", "Created At"];
+      const rows = apps.map(a => [
+        a.id, a.ign, a.lordId, a.currentServer, a.power, a.vip, a.merits, a.troopType, a.heroes, a.contact, a.screenshotUrl || "", a.status, a.adminNote || "", a.createdAt
+      ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "939-recruitment-applications.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "").replace(/"/g, "&quot;");
+    }
+
+    applyLanguage();
+    updateStats();
+    syncFromCloud(false);
+  </script>
+</body>
+</html>
